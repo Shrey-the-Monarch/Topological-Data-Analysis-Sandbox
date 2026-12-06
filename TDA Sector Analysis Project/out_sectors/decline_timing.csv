@@ -1,0 +1,13 @@
+decline,measure,13w_before,at_peak,extreme_in_decline,extreme_weeks_after_peak,first_stress_z2_weeks_vs_peak
+Dot-com 2000-02,h1_total,0.021,0.0,0.0,0,
+Dot-com 2000-02,avg_corr,0.381,0.425,0.739,131,57
+Dot-com 2000-02,absorption,0.612,0.661,0.842,131,131
+GFC 2007-09,h1_total,0.008,0.0,0.0,0,
+GFC 2007-09,avg_corr,0.684,0.76,0.832,65,
+GFC 2007-09,absorption,0.813,0.853,0.924,68,53
+COVID 2020,h1_total,0.0,0.0,0.0,0,
+COVID 2020,avg_corr,0.508,0.462,0.906,3,3
+COVID 2020,absorption,0.791,0.772,0.963,4,4
+2022 bear,h1_total,0.067,0.0,0.0,13,
+2022 bear,avg_corr,0.48,0.514,0.701,23,18
+2022 bear,absorption,0.83,0.76,0.875,26,18

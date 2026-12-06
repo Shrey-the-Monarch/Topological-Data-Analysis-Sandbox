@@ -1,0 +1,27 @@
+Fridays analysed: 1446  (1999-03-26 -> 2026-12-04)
+H1 bar count distribution: 0 loops: 942 (65%), 1 loops: 431 (30%), 2 loops: 67 (5%), 3 loops: 5 (0%), 4 loops: 1 (0%)
+Median total H1 persistence: 0.0000; median longest bar: 0.0000
+corr(h1_total, avg_corr): Pearson -0.24, Spearman -0.14
+corr(h1_total, absorption): Pearson -0.20, Spearman -0.08
+corr(avg_corr, absorption): Pearson +0.91, Spearman +0.92
+corr of weekly CHANGES (h1_total, avg_corr): -0.05
+R^2 of h1_total on avg_corr (linear): 0.06
+Scale-free check: corr(h1_total / mean distance, avg_corr): Spearman -0.11
+Share of Fridays with zero loops: inside declines 51%, outside 68%
+Mean total H1 persistence: inside declines 0.0156, outside 0.0096
+Mean avg correlation: inside 0.512, outside 0.568
+
+Timing around each decline (weeks relative to the S&P peak; negative = before):
+        decline    measure  13w_before  at_peak  extreme_in_decline  extreme_weeks_after_peak  first_stress_z2_weeks_vs_peak
+Dot-com 2000-02   h1_total       0.021    0.000               0.000                         0                           <NA>
+Dot-com 2000-02   avg_corr       0.381    0.425               0.739                       131                             57
+Dot-com 2000-02 absorption       0.612    0.661               0.842                       131                            131
+    GFC 2007-09   h1_total       0.008    0.000               0.000                         0                           <NA>
+    GFC 2007-09   avg_corr       0.684    0.760               0.832                        65                           <NA>
+    GFC 2007-09 absorption       0.813    0.853               0.924                        68                             53
+     COVID 2020   h1_total       0.000    0.000               0.000                         0                           <NA>
+     COVID 2020   avg_corr       0.508    0.462               0.906                         3                              3
+     COVID 2020 absorption       0.791    0.772               0.963                         4                              4
+      2022 bear   h1_total       0.067    0.000               0.000                        13                           <NA>
+      2022 bear   avg_corr       0.480    0.514               0.701                        23                             18
+      2022 bear absorption       0.830    0.760               0.875                        26                             18
