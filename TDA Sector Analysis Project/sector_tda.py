@@ -45,9 +45,8 @@ import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 from ripser import ripser
 
-# --------------------------------------------------------------------------
+
 # Configuration
-# --------------------------------------------------------------------------
 SECTORS = ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY"]
 
 # Dow 30 as of late 2025; check current membership before relying on it.
@@ -70,9 +69,7 @@ DECLINES = {
 }
 
 
-# --------------------------------------------------------------------------
-# Step 1: sanity check that ripser finds one long loop on a circle
-# --------------------------------------------------------------------------
+#  sanity check that ripser finds one long loop on a circle
 def circle_test(n: int = 100, noise: float = 0.05, seed: int = 0) -> None:
     rng = np.random.default_rng(seed)
     t = rng.uniform(0, 2 * np.pi, n)
@@ -84,9 +81,7 @@ def circle_test(n: int = 100, noise: float = 0.05, seed: int = 0) -> None:
     print("[circle test] OK: one long-lived H1 bar, everything else is noise\n")
 
 
-# --------------------------------------------------------------------------
-# Step 2: data
-# --------------------------------------------------------------------------
+# Downloading the ETF data from Yahoo Finance
 def download_closes(tickers: list[str], path: str) -> pd.DataFrame:
     import yfinance as yf
     df = yf.download(tickers, start=START, auto_adjust=True, progress=False)["Close"]
@@ -119,7 +114,7 @@ def simulate_closes(tickers: list[str], seed: int = 1) -> pd.DataFrame:
     beta = 0.45 + 0.4 * stress                       # factor loading rises in stress
     vol = 0.01 * (1 + 1.5 * stress)
     m = rng.normal(0, 1, n)
-    # a weak ring structure: each sector also shares a shock with its neighbour
+    # a weak ring structure, each sector also shares a shock with its neighbour
     ring = rng.normal(0, 1, (n, k))
     idio = 0.6 * ring + 0.4 * np.roll(ring, 1, axis=1)
     r = (beta[:, None] * m[:, None] + np.sqrt(1 - beta[:, None] ** 2) * idio) * vol[:, None]
@@ -130,9 +125,7 @@ def log_returns(closes: pd.DataFrame) -> pd.DataFrame:
     return np.log(closes).diff().iloc[1:]
 
 
-# --------------------------------------------------------------------------
 # Core measures for one window
-# --------------------------------------------------------------------------
 def corr_to_dist(rho: np.ndarray) -> np.ndarray:
     D = np.sqrt(np.clip(2.0 * (1.0 - rho), 0.0, None))
     np.fill_diagonal(D, 0.0)
@@ -163,9 +156,7 @@ def window_measures(R: pd.DataFrame, k: int = AR_K) -> dict:
     }
 
 
-# --------------------------------------------------------------------------
-# Step 3: one Friday by hand
-# --------------------------------------------------------------------------
+# Checking one Friday by hand, in case the computations are wrong
 def one_friday(rets: pd.DataFrame, friday: str, outdir: str) -> dict:
     end = rets.index[rets.index <= pd.Timestamp(friday)][-1]
     i = rets.index.get_loc(end)
@@ -210,9 +201,8 @@ def one_friday(rets: pd.DataFrame, friday: str, outdir: str) -> dict:
             "dgms": dgms, "edges": edges, "bars": bars, "measures": measures}
 
 
-# --------------------------------------------------------------------------
-# Step 4: every Friday
-# --------------------------------------------------------------------------
+# Collecting every Friday and analyzing them all
+
 def friday_dates(idx: pd.DatetimeIndex) -> pd.DatetimeIndex:
     """Last trading day of each week ending Friday (Thursday when Friday is a holiday)."""
     s = pd.Series(idx, index=idx)
@@ -234,9 +224,7 @@ def run_all_fridays(rets: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows).set_index("date")
 
 
-# --------------------------------------------------------------------------
-# Step 5: plots (print style: white background, serif type, 6.5 in wide, 300 dpi)
-# --------------------------------------------------------------------------
+#All the plots
 COLORS = {"h1_total": "#257de0", "avg_corr": "#f47230", "absorption": "#00b894"}
 YLABELS = {"h1_total": "Total $H_1$\npersistence",
            "avg_corr": "Average\ncorrelation",
@@ -367,9 +355,8 @@ def plot_friday(info: dict, path: str) -> None:
     plt.close(fig)
 
 
-# --------------------------------------------------------------------------
-# Step 6: numbers
-# --------------------------------------------------------------------------
+
+# Numbers and Tables
 def trailing_z(s: pd.Series, weeks: int = 52) -> pd.Series:
     mu = s.shift(1).rolling(weeks, min_periods=26).mean()
     sd = s.shift(1).rolling(weeks, min_periods=26).std()
@@ -467,9 +454,9 @@ def summary_text(s: dict) -> str:
     return "\n".join(out)
 
 
-# --------------------------------------------------------------------------
-# Step 7: HTML report (print-ready: Letter pages, serif type, booktabs tables)
-# --------------------------------------------------------------------------
+
+# Step 7: HTML report (print-ready: Letter pages, serif type, booktabs tables); This part was written by Claude Opus 5
+
 def _img(path: str) -> str:
     import base64
     with open(path, "rb") as f:
